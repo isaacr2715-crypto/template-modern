@@ -1,0 +1,107 @@
+---
+import { siteConfig } from "../config/site";
+const { business } = siteConfig;
+---
+
+<section id="contact" class="bg-[color:var(--color-paper-warm)] border-b border-black/10">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="grid grid-cols-12 gap-6 lg:gap-10">
+      <div class="col-span-12 lg:col-span-5">
+        <div class="mono-label mb-6">05 — Start a project</div>
+        <h2 class="display text-[36px] sm:text-[52px] lg:text-[68px] leading-[1.02] tracking-tight mb-10">
+          Tell us about the roof.
+        </h2>
+
+        <dl class="space-y-6 text-sm">
+          <div class="flex justify-between items-baseline border-b border-black/15 pb-4">
+            <dt class="mono-label">Phone</dt>
+            <dd class="font-medium tabular-nums">
+              <a href={`tel:${business.phoneRaw}`} class="hover:text-[color:var(--color-accent)]">{business.phone}</a>
+            </dd>
+          </div>
+          <div class="flex justify-between items-baseline border-b border-black/15 pb-4">
+            <dt class="mono-label">Email</dt>
+            <dd class="font-medium">
+              <a href={`mailto:${business.email}`} class="hover:text-[color:var(--color-accent)]">{business.email}</a>
+            </dd>
+          </div>
+          <div class="flex justify-between items-start border-b border-black/15 pb-4 gap-4">
+            <dt class="mono-label shrink-0">Shop</dt>
+            <dd class="font-medium text-right">
+              {business.address.street}<br />
+              {business.address.city}, {business.address.state} {business.address.zip}
+            </dd>
+          </div>
+          <div class="pt-2">
+            <dt class="mono-label mb-3">Hours</dt>
+            <dd class="space-y-1.5">
+              {business.hours.map((h) => (
+                <div class="flex justify-between text-sm tabular-nums">
+                  <span>{h.day}</span>
+                  <span class="font-medium">{h.hours}</span>
+                </div>
+              ))}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <form
+        class="col-span-12 lg:col-span-7 bg-[color:var(--color-paper)] border border-black p-8 lg:p-12"
+        action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+        method="POST"
+      >
+        <div class="mono-label mb-6">Estimate request</div>
+
+        <div class="space-y-6">
+          <div class="grid grid-cols-2 gap-4">
+            <label class="block">
+              <span class="mono-label block mb-2">Name</span>
+              <input
+                name="name"
+                type="text"
+                required
+                class="w-full bg-transparent border-0 border-b border-black pb-2 focus:outline-none focus:border-[color:var(--color-accent)]"
+              />
+            </label>
+            <label class="block">
+              <span class="mono-label block mb-2">Phone</span>
+              <input
+                name="phone"
+                type="tel"
+                required
+                class="w-full bg-transparent border-0 border-b border-black pb-2 focus:outline-none focus:border-[color:var(--color-accent)]"
+              />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="mono-label block mb-2">Address</span>
+            <input
+              name="address"
+              type="text"
+              class="w-full bg-transparent border-0 border-b border-black pb-2 focus:outline-none focus:border-[color:var(--color-accent)]"
+            />
+          </label>
+
+          <label class="block">
+            <span class="mono-label block mb-2">What's going on with the roof?</span>
+            <textarea
+              name="message"
+              rows="4"
+              class="w-full bg-transparent border-0 border-b border-black pb-2 focus:outline-none focus:border-[color:var(--color-accent)] resize-none"
+            ></textarea>
+          </label>
+
+          <button
+            type="submit"
+            class="inline-flex items-center justify-between gap-4 px-6 py-4 bg-black text-[color:var(--color-paper)] hover:bg-[color:var(--color-accent)] transition-colors w-full"
+          >
+            <span class="font-medium">Send</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

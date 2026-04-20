@@ -1,0 +1,61 @@
+---
+import { siteConfig } from "../config/site";
+const { hero, business } = siteConfig;
+---
+
+<section class="border-b border-black/10">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-10 pt-16 lg:pt-28 pb-20 lg:pb-32">
+    <div class="grid grid-cols-12 gap-6 lg:gap-10">
+      <!-- left marker column -->
+      <div class="col-span-12 lg:col-span-3">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="inline-block w-2 h-2 bg-[color:var(--color-accent)] rounded-full"></span>
+          <span class="mono-label">{hero.eyebrow}</span>
+        </div>
+        <div class="mono-label mt-10 hidden lg:block">01 — Overview</div>
+      </div>
+
+      <!-- main headline column -->
+      <div class="col-span-12 lg:col-span-9">
+        <h1 class="display text-[44px] sm:text-[72px] lg:text-[112px] leading-[0.95] tracking-tight">
+          {hero.headline}
+        </h1>
+
+        <div class="grid grid-cols-12 gap-6 lg:gap-10 mt-10 lg:mt-16">
+          <p class="col-span-12 lg:col-span-7 text-[17px] leading-relaxed text-[color:var(--color-ink-soft)]">
+            {hero.subheadline}
+          </p>
+
+          <div class="col-span-12 lg:col-span-5 flex flex-col gap-3 lg:justify-end">
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-between gap-4 px-6 py-4 bg-black text-[color:var(--color-paper)] hover:bg-[color:var(--color-accent)] transition-colors"
+            >
+              <span class="font-medium">{hero.primaryCta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#work"
+              class="inline-flex items-center justify-between gap-4 px-6 py-4 border border-black text-black hover:bg-black hover:text-[color:var(--color-paper)] transition-colors"
+            >
+              <span class="font-medium">{hero.secondaryCta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- credibility strip -->
+  <div class="border-t border-black/10 bg-[color:var(--color-paper-warm)]">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10 py-5">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mono-label text-[color:var(--color-ink)]">
+        <div class="flex items-center gap-2"><span class="text-[color:var(--color-accent)]">✓</span> GAF Master Elite</div>
+        <div class="flex items-center gap-2"><span class="text-[color:var(--color-accent)]">✓</span> Owens Corning Platinum</div>
+        <div class="flex items-center gap-2"><span class="text-[color:var(--color-accent)]">✓</span> {business.license}</div>
+        <div class="flex items-center gap-2"><span class="text-[color:var(--color-accent)]">✓</span> $5M liability insured</div>
+      </div>
+    </div>
+  </div>
+</section>

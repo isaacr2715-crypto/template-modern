@@ -1,0 +1,37 @@
+---
+import { siteConfig } from "../config/site";
+const { reviews } = siteConfig;
+---
+
+<section id="reviews" class="border-b border-black/10">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16">
+      <div class="col-span-12 lg:col-span-3">
+        <div class="mono-label mb-6">04 — What neighbors say</div>
+      </div>
+      <div class="col-span-12 lg:col-span-9">
+        <h2 class="display text-[36px] sm:text-[52px] lg:text-[72px] leading-[1.02] tracking-tight max-w-[18ch]">
+          The only metric that matters is another roof down the block.
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 border-t border-black">
+      {reviews.map((review) => (
+        <figure class="border-r-0 md:border-r border-b md:border-b-0 border-black/10 py-10 px-6 lg:px-10 last:border-r-0 flex flex-col">
+          <div class="mono-label mb-5 flex items-center gap-3">
+            <span>★★★★★</span>
+            <span>{review.source.toUpperCase()}</span>
+          </div>
+          <blockquote class="display text-[20px] lg:text-[22px] leading-snug tracking-tight mb-8 flex-grow">
+            "{review.text}"
+          </blockquote>
+          <figcaption class="text-sm">
+            <div class="font-semibold">{review.name}</div>
+            {review.location && <div class="text-[color:var(--color-ink-mute)]">{review.location}</div>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

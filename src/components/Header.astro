@@ -1,0 +1,30 @@
+---
+import { siteConfig } from "../config/site";
+const { business } = siteConfig;
+---
+
+<header class="border-b border-black/10">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-10">
+    <div class="flex items-center justify-between h-20">
+      <a href="#" class="flex items-baseline gap-3">
+        <span class="display text-xl tracking-tight">{business.name}</span>
+        <span class="mono-label hidden sm:inline">EST. {business.established}</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 text-sm">
+        <a href="#work" class="hover:text-[color:var(--color-accent)] transition-colors">Work</a>
+        <a href="#services" class="hover:text-[color:var(--color-accent)] transition-colors">Services</a>
+        <a href="#shop" class="hover:text-[color:var(--color-accent)] transition-colors">The shop</a>
+        <a href="#reviews" class="hover:text-[color:var(--color-accent)] transition-colors">Reviews</a>
+      </nav>
+
+      <a
+        href={`tel:${business.phoneRaw}`}
+        class="inline-flex items-center gap-3 text-sm font-medium border border-black bg-black text-[color:var(--color-paper)] px-5 py-2.5 hover:bg-[color:var(--color-accent)] hover:border-[color:var(--color-accent)] transition-colors"
+      >
+        <span class="tabular-nums">{business.phone}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</header>

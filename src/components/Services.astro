@@ -1,0 +1,55 @@
+---
+import { siteConfig } from "../config/site";
+const { services } = siteConfig;
+---
+
+<section id="services" class="border-b border-black/10">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16 lg:mb-24">
+      <div class="col-span-12 lg:col-span-3">
+        <div class="mono-label mb-6">02 — Capabilities</div>
+      </div>
+      <div class="col-span-12 lg:col-span-9">
+        <h2 class="display text-[36px] sm:text-[52px] lg:text-[72px] leading-[1.02] tracking-tight max-w-[16ch]">
+          Every system. One shop.
+        </h2>
+      </div>
+    </div>
+
+    <ol class="border-t border-black">
+      {services.map((service, i) => (
+        <li class="grid grid-cols-12 gap-6 lg:gap-10 py-8 lg:py-10 border-b border-black/10 group hover:bg-[color:var(--color-paper-warm)] transition-colors">
+          <div class="col-span-12 lg:col-span-3">
+            <div class="flex items-start gap-4">
+              <span class="display text-[32px] lg:text-[44px] leading-none text-[color:var(--color-accent)] tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            </div>
+          </div>
+
+          <div class="col-span-12 lg:col-span-5">
+            <h3 class="display text-[22px] lg:text-[28px] leading-tight mb-3">
+              {service.title}
+            </h3>
+            <p class="text-[color:var(--color-ink-soft)] leading-relaxed">
+              {service.description}
+            </p>
+          </div>
+
+          {service.details && (
+            <div class="col-span-12 lg:col-span-4">
+              <ul class="space-y-2 text-sm text-[color:var(--color-ink-soft)]">
+                {service.details.map((d) => (
+                  <li class="flex gap-3">
+                    <span class="text-[color:var(--color-accent)] shrink-0">—</span>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
